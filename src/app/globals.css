@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-crm-bg text-crm-text antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  * { @apply border-crm-border; }
+}
+
+@layer components {
+  .crm-card {
+    @apply bg-crm-surface border border-crm-border rounded-xl;
+  }
+  .crm-btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all;
+  }
+  .crm-btn-primary {
+    @apply crm-btn bg-crm-accent text-black hover:shadow-glow;
+  }
+  .crm-btn-ghost {
+    @apply crm-btn text-crm-text hover:bg-crm-elevated;
+  }
+  .crm-input {
+    @apply bg-crm-elevated border border-crm-border rounded-lg px-3 py-2 text-sm
+           focus:outline-none focus:border-crm-accent transition-colors w-full;
+  }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a0a0b; }
+::-webkit-scrollbar-thumb { background: #242428; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #7c5cfc; }
